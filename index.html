@@ -220,26 +220,6 @@ nav a.logo{display:grid!important}
 #home .hero{gap:16px}h1{font-size:clamp(2.2rem,min(5vw,7.5svh),4.4rem)}.hello{font-size:2rem}
 @media(max-width:860px){.big{font-size:22vw!important}#home .me{width:min(70vw,340px,45svh)!important}}
 h1,h1 .ch{background:none;color:#fff;-webkit-text-fill-color:#fff}
-
-/* spoken introduction */
-#talk{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;color:#fff;overflow:auto;background:radial-gradient(800px 500px at 85% 15%,#db277766,transparent),radial-gradient(800px 600px at 10% 80%,#2563eb77,transparent),linear-gradient(160deg,#0b1437,#241b5e 55%,#3b1766)}
-.tbox{min-height:100%;max-width:1100px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-.ttext h2{font-size:clamp(2.6rem,7vw,5.5rem);margin:0 0 8px}.ttext p{color:#e8eaff}.ttext small{display:block;margin-top:14px;color:#c9cdf0}
-.ttext .hello{color:#ffd166}
-#cap{font-size:1.25rem;font-weight:600;min-height:6.5em;margin:20px 0;color:#fff!important}
-#talk .btn{background:transparent;color:#fff;border-color:#ffffff66}#talk .btn.red{background:var(--sun);color:#1b1040;border:0}
-#stage{width:100%;max-height:min(80svh,620px)}
-#man{transform:translateX(0);transition:transform 1.4s cubic-bezier(.2,.8,.3,1)}#talk:not(.in) #man{transform:translateX(230px)}
-.armL,.armR{transition:transform .5s;transform-box:view-box}.armL{transform-origin:244px 208px}.armR{transform-origin:324px 208px}
-.wave1 .armR{animation:hi .5s ease-in-out infinite alternate}@keyframes hi{from{transform:rotate(-128deg)}to{transform:rotate(-158deg)}}
-.open .armL{transform:rotate(38deg)}.open .armR{transform:rotate(-38deg)}
-.point .armL{transform:rotate(72deg)}
-.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
-.eyes{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@media(max-width:760px){.tbox{grid-template-columns:1fr;text-align:center;gap:8px;align-content:center}#stage{order:-1;max-height:42svh}.ttext .row{justify-content:center}.ttext h2{font-size:2.6rem}#cap{font-size:1.05rem;margin:10px 0}}
-[hidden]{display:none!important}
-@media(max-width:760px){.ttext p{font-size:.9rem}.ttext .row .btn{padding:10px 16px}}
-@media(max-width:760px) and (max-height:700px){#stage{max-height:32svh}.ttext .hello{display:none}.ttext h2{font-size:2rem}.ttext p:not(#cap){display:none}.ttext small{margin-top:6px}.tbox{padding:12px}}
 </style></head><body>
 <nav><a class="logo" href="#home">R</a><a href="#home" data-s="home">Home</a><a href="#about" data-s="about">About</a><a href="#work" data-s="work">Work</a><a href="#skills" data-s="skills certificates journey">Skills</a><a href="#contact" data-s="contact">Contact</a></nav>
 
@@ -249,7 +229,7 @@ h1,h1 .ch{background:none;color:#fff;-webkit-text-fill-color:#fff}
  <div class="hero">
   <div><div class="hello">Hello, I'm</div><h1>Venkata Surya<br>Phani Rahul Haridasu</h1><div class="role">Java Full Stack Developer · Hyderabad</div>
    <p class="intro-p">I build reliable backend systems and clean web interfaces for real business workflows: logistics, parcel tracking, CRM and online payments.</p>
-   <div class="row" style="margin-top:20px"><button class="btn" id="hear" type="button">▶ Hear my introduction</button><a class="btn red" href="assets/Rahul_Resume.pdf" download="Venkata_Surya_Phani_Rahul_Haridasu_Resume.pdf">Download resume ↓</a><a class="btn" href="#contact">Contact me</a><a class="btn" href="#work">View my work</a></div>
+   <div class="row" style="margin-top:20px"><a class="btn red" href="assets/Rahul_Resume.pdf" download="Venkata_Surya_Phani_Rahul_Haridasu_Resume.pdf">Download resume ↓</a><a class="btn" href="#contact">Contact me</a><a class="btn" href="#work">View my work</a></div>
    <div class="stats"><div><b>3.5+</b><span>Years experience</span></div><div><b>2</b><span>Enterprise projects</span></div><div><b>2</b><span>Pega certifications</span></div></div></div>
   <div class="photo"><img class="me" src="assets/rahul.jpg" width="1033" height="1100" alt="Venkata Surya Phani Rahul Haridasu"></div>
  </div>
@@ -313,40 +293,6 @@ public class ParcelController {
 <div class="name">Venkata Surya Phani Rahul Haridasu</div>
 <footer><div class="wrap"><span>© <span id="yr"></span> Venkata Surya Phani Rahul Haridasu</span><span id="clock"></span><a href="#home">Back to top ↑</a></div></footer>
 </section>
-<dialog id="talk" aria-label="Spoken introduction">
- <div class="tbox">
-  <div class="ttext"><div class="hello">Meet</div><h2>Phani Rahul</h2><p>Venkata Surya Phani Rahul Haridasu<br>Java Full Stack Developer · Hyderabad</p>
-   <p id="cap" aria-live="polite">Tap the button to hear my introduction.</p>
-   <div class="row"><button class="btn red" id="play">▶ Tap to hear me</button><button class="btn" id="skip">Skip to portfolio</button></div>
-   <small>AI voice and cartoon avatar</small></div>
-  <svg id="stage" viewBox="0 0 440 520" role="img" aria-label="Cartoon of Rahul introducing himself beside his desk">
-<ellipse cx="220" cy="492" rx="200" ry="18" fill="#0004"/>
-<g><rect x="18" y="330" width="190" height="14" rx="5" fill="#d99a5b"/><path d="M34 344v146M192 344v146" stroke="#8a5a32" stroke-width="10"/>
-<rect x="30" y="215" width="156" height="98" rx="10" fill="#0b1030" stroke="#8b93c9" stroke-width="4"/><path d="M108 313v17" stroke="#8b93c9" stroke-width="10"/>
-<g stroke-width="7" stroke-linecap="round"><path d="M46 236h40" stroke="#ffd166"/><path d="M46 252h90" stroke="#7dd3fc"/><path d="M62 268h66" stroke="#f9a8d4"/><path d="M62 284h96" stroke="#86efac"/><path d="M46 299h30" stroke="#fff"/></g>
-<rect x="156" y="304" width="24" height="26" rx="4" fill="#ff7ab6"/></g>
-<g id="man"><g class="bob">
-<path d="M262 330l-6 150M306 330l8 150" stroke="#1c2233" stroke-width="34" stroke-linecap="round"/>
-<path d="M240 486h34M300 486h34" stroke="#f4f4f6" stroke-width="16" stroke-linecap="round"/>
-<path d="M236 196q48-30 96 0l6 144q-54 16-108 0z" fill="#173a6b"/>
-<path d="M262 182l22 78 22-78q-22 10-44 0z" fill="#8fd3f4"/><path d="M262 182l22 90-30-52zM306 182l-22 90 30-52z" fill="#102c55"/>
-<circle cx="284" cy="284" r="4" fill="#0b1b36"/><path d="M276 228h16" stroke="#1b1b1b" stroke-width="3"/><circle cx="277" cy="234" r="6" fill="#222"/><circle cx="291" cy="234" r="6" fill="#222"/>
-<g id="head"><rect x="272" y="156" width="24" height="30" fill="#b97a55"/>
-<ellipse cx="243" cy="122" rx="8" ry="12" fill="#b97a55"/><ellipse cx="325" cy="122" rx="8" ry="12" fill="#b97a55"/>
-<ellipse cx="284" cy="120" rx="42" ry="50" fill="#c98a63"/>
-<path d="M242 114q-6-58 46-58 44 0 39 56l-9-24q-30 10-64-4z" fill="#14100f"/>
-<path d="M244 128q2 46 40 46t40-46q-10 22-20 24-20-10-40 0-10-2-20-24z" fill="#1d1614"/>
-<path d="M259 103q9-6 19-1M290 102q10-5 19 1" stroke="#14100f" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g class="eyes" fill="#14100f"><circle cx="269" cy="116" r="4.5"/><circle cx="299" cy="116" r="4.5"/></g>
-<path d="M284 118l-4 17h8" stroke="#9c6041" stroke-width="3" fill="none"/>
-<path d="M268 145q16-8 32 0" stroke="#1d1614" stroke-width="6" fill="none" stroke-linecap="round"/>
-<ellipse id="mouth" cx="284" cy="153" rx="11" ry="2" fill="#5a1f22"/></g>
-<g class="armL"><path d="M244 208l-22 62 14 56" fill="none" stroke="#173a6b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="236" cy="330" r="14" fill="#c98a63"/></g>
-<g class="armR"><path d="M324 208l26 60-4 58" fill="none" stroke="#173a6b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M346 308v10" stroke="#111" stroke-width="30"/><circle cx="346" cy="330" r="14" fill="#c98a63"/></g>
-</g></g></svg>
- </div>
- <audio id="voice" src="assets/intro.mp3" preload="auto"></audio>
-</dialog>
 <div class="toast" role="status"></div>
 <script>
 const CONFIG={email:"suryaphanirahul@gmail.com",phone:"+91 94919 32488",linkedin:"https://www.linkedin.com/in/phanirahul24/"};
@@ -387,26 +333,8 @@ const dots=Array.from({length:110},(_,i)=>({r:Math.sqrt(i/110)*180,a:i*2.4,c:tea
 const tick=()=>$("#clock").textContent="Hyderabad, "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST";tick();setInterval(tick,1000);
 $("#yr").textContent=new Date().getFullYear();
 
-
-/* spoken introduction */
-const CUES=[[0, 3.43, "Hello, I'm Venkata Surya Phani Rahul Haridasu."], [3.73, 9.62, "I'm a Java Full Stack Developer from Hyderabad, with over three and a half years of experience."], [9.92, 17.05, "I build reliable backend systems and clean web applications, using Java, Spring Boot, Angular and Vue."], [17.35, 18.97, "Welcome to my portfolio!"]],ENV="03659897426744961157442334765432000007867533864034005634314321221000000000026778524697937500049852321963004629763055106521167667722432200000473992740002475886521564002465413230220355421100121000000001553059522694587672681594002666422262204444224401046786489234301200442321101100048437631369995385200330198784078500000246625444411331134311000000000069811973468840271118754442110000000000";
-const talk=$("#talk"),voice=$("#voice"),play=$("#play");
-const IDLE="Tap anywhere to hear my introduction.";let first=false,auto=0;
-function openTalk(){if(talk.open)return;talk.showModal();talk.scrollTop=0;setTimeout(()=>talk.classList.add("in"),60);speak()}
-function speak(){voice.currentTime=0;voice.play().catch(()=>{talk.classList.add("wave1");play.hidden=false;play.textContent="▶ Tap anywhere to hear me";$("#cap").textContent=IDLE})}
-function mouth(){const t=voice.currentTime,live=!voice.paused&&!voice.ended;
- $("#mouth").setAttribute("ry",live?2+(+ENV[Math.floor(t*20)]||0)*.9:2);
- if(live){let i=0;CUES.forEach((c,n)=>{if(t>=c[0])i=n});if($("#cap").textContent!==CUES[i][2])$("#cap").textContent=CUES[i][2];
-  const g=["wave1","open","point","wave1"][i];["wave1","open","point"].forEach(c=>talk.classList.toggle(c,c===g));requestAnimationFrame(mouth)}}
-voice.onplay=()=>{clearTimeout(auto);play.hidden=true;mouth()};
-voice.onended=()=>{talk.classList.remove("wave1","open","point");$("#mouth").setAttribute("ry",2);play.hidden=false;play.textContent="↻ Play again";$("#skip").textContent="View my portfolio";auto=setTimeout(()=>talk.close(),1800)};
-talk.onclick=e=>{if(!e.target.closest("#skip")&&(voice.paused||voice.ended)){clearTimeout(auto);speak()}};
-$("#skip").onclick=()=>talk.close();
-talk.onclose=()=>{voice.pause();talk.classList.remove("in","wave1","open","point");if(first){first=false;startAnim()}};
-$("#hear").onclick=openTalk;
-if(scrollY<50&&(!location.hash||location.hash==="#home")){first=true;openTalk()}
-/* opening sequence, starts when the introduction closes */
-function startAnim(){
+/* opening sequence */
+(function(){
  const root=document.documentElement,big=$(".big");
  if(calm||scrollY>50||(location.hash&&location.hash!=="#home"))return;
  const timers=[],at=(ms,fn)=>timers.push(setTimeout(fn,ms));
@@ -431,6 +359,6 @@ function startAnim(){
    all(".stats b").forEach((b,i)=>b.textContent=["3.5+","2","2"][i]);root.classList.remove("playing","settle","rise","done");removers.forEach(f=>f())};
  const removers=["wheel","touchstart","pointerdown","keydown"].map(ev=>{addEventListener(ev,finish,{once:true,passive:true});return()=>removeEventListener(ev,finish)});
  at(8600,finish);
-}
+})();
 </script>
 </body></html>
