@@ -149,13 +149,32 @@ input,textarea,.btn{min-height:44px}
 @media(max-width:600px){.steps{grid-template-columns:1fr}.art{grid-template-columns:1fr}}
 @media(max-height:500px) and (orientation:landscape){.me{width:min(100%,70svh)!important}.big{font-size:12vw}.hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;margin-top:0}.photo{order:0!important}}
 @media(max-width:360px){nav a{padding:6px 7px;font-size:.68rem}.stats{grid-template-columns:1fr}}
+
+/* opening sequence, timed like the reference video */
+.big{display:flex;justify-content:center;transform-origin:50% 50%;transform:scaleY(1.25);padding:2vw 0;margin-top:14px;position:relative;z-index:0;pointer-events:none}
+.big i{font-style:normal;color:#f2b13438;-webkit-text-stroke:1.5px #f2b134;animation:shine 6s calc(var(--i)*.12s + 6s) infinite}
+.hero{position:relative;z-index:1}
+@keyframes shine{6%{color:#ffd47acc}14%{color:#f2b13438}}
+.playing .big{transition:transform .9s cubic-bezier(.7,0,.2,1);transform:translateY(var(--y)) scaleY(var(--s))}
+.playing .big i{color:transparent;opacity:0;text-shadow:none;animation:draw .7s calc(var(--i)*.27s + .25s) forwards}
+@keyframes draw{0%{opacity:0;color:transparent}30%{opacity:1;color:transparent}100%{opacity:1;color:#f2b134;text-shadow:0 0 34px #f2b13488}}
+.playing.settle .big{transform:scaleY(1.25)}
+.playing .photo{opacity:0;translate:0 60vh;transition:translate 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.playing.rise .photo{opacity:1;translate:0 0}
+.playing .ch{opacity:0}.ch.on{opacity:1!important}
+.playing .later,.playing nav,.playing .glance{opacity:0;translate:0 18px;transition:opacity .6s,translate .6s}
+.playing .later.on,.playing.done nav{opacity:1;translate:0 0}
+.playing nav{translate:-50% -20px}.playing.done nav{translate:0 0}
+.playing.rise .big i{animation:dim .9s both}
+@keyframes dim{from{color:#f2b134;opacity:1;text-shadow:0 0 34px #f2b13488}to{color:#f2b13438;opacity:1;text-shadow:none}}
+@media(min-width:861px){.me{width:min(100%,420px,54svh)}}
+@media(max-width:860px) and (orientation:portrait){.hero{margin-top:0}.photo{margin-top:-4vw}.big{margin-bottom:6vw}}
 </style></head><body>
-<div id="intro" aria-hidden="true"><div><i style="animation-delay:0.00s">P</i><i style="animation-delay:0.13s">O</i><i style="animation-delay:0.26s">R</i><i style="animation-delay:0.39s">T</i><i style="animation-delay:0.52s">F</i><i style="animation-delay:0.65s">O</i><i style="animation-delay:0.78s">L</i><i style="animation-delay:0.91s">I</i><i style="animation-delay:1.04s">O</i></div></div>
 <nav><a class="logo" href="#home">R</a><a href="#home" data-s="home">Home</a><a href="#about" data-s="about">About</a><a href="#work" data-s="work">Work</a><a href="#skills" data-s="skills certificates journey">Skills</a><a href="#contact" data-s="contact">Contact</a></nav>
 
 <section id="home">
  <div class="top"><div>Java Full Stack Developer<br>B.Tech CSE · MBA</div><div>Open to opportunities ↗</div></div>
- <div class="big" aria-hidden="true">Portfolio</div>
+ <div class="big" aria-hidden="true"><i style="--i:0">P</i><i style="--i:1">O</i><i style="--i:2">R</i><i style="--i:3">T</i><i style="--i:4">F</i><i style="--i:5">O</i><i style="--i:6">L</i><i style="--i:7">I</i><i style="--i:8">O</i></div>
  <div class="hero">
   <div><div class="hello">Hello, I'm</div><h1>Venkata Surya<br>Phani Rahul Haridasu</h1><div class="role">Java Full Stack Developer · Hyderabad</div>
    <p class="intro-p">I build reliable backend systems and clean web interfaces for real business workflows: logistics, parcel tracking, CRM and online payments.</p>
@@ -262,5 +281,33 @@ const dots=Array.from({length:110},(_,i)=>({r:Math.sqrt(i/110)*180,a:i*2.4,c:tea
 (function draw(t){cx.clearRect(0,0,420,420);dots.forEach((d,i)=>{const a=d.a+(calm?0:t/9000),x=210+Math.cos(a)*d.r,y=210+Math.sin(a)*d.r+(calm?0:Math.sin(t/600+i)*4);cx.fillStyle=d.c;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+11,y+4);cx.lineTo(x+4,y+11);cx.fill()});if(!calm)requestAnimationFrame(draw)})(0);
 const tick=()=>$("#clock").textContent="Hyderabad, "+new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata"})+" IST";tick();setInterval(tick,1000);
 $("#yr").textContent=new Date().getFullYear();
+
+/* opening sequence */
+(function(){
+ const root=document.documentElement,big=$(".big");
+ if(calm||scrollY>50||(location.hash&&location.hash!=="#home"))return;
+ const timers=[],at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+ const split=el=>{const out=[];[...el.childNodes].forEach(n=>{if(n.nodeType!==3){if(n.tagName!=="BR")out.push(...split(n));return}
+   const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}
+     const word=document.createElement("span");word.style.whiteSpace="nowrap";[...w].forEach(c=>{const e=document.createElement("span");e.className="ch";e.textContent=c;word.append(e);out.push(e)});f.append(word)});n.replaceWith(f)});return out};
+ const type=(sel,start,step)=>all(sel).forEach(el=>split(el).forEach((c,i)=>at(start+i*step,()=>c.classList.add("on"))));
+ const h1=$("h1");h1.setAttribute("aria-label","Venkata Surya Phani Rahul Haridasu");
+ const r=big.getBoundingClientRect(),wide=innerWidth>innerHeight;
+ big.style.setProperty("--y",innerHeight/2-(r.top+r.height/2)+"px");
+ big.style.setProperty("--s",wide?1.8:3);
+ root.classList.add("playing");
+ at(3100,()=>root.classList.add("settle"));
+ at(3300,()=>root.classList.add("rise"));
+ type(".hello",3900,60);type("h1",4300,55);type(".role",6000,25);type(".top > div",5600,35);
+ const later=[$(".intro-p"),$("#home .row"),...all(".stats > div"),$(".glance")];
+ later.forEach((el,i)=>{el.classList.add("later");at(6500+i*180,()=>el.classList.add("on"))});
+ all(".stats b").forEach(b=>{const end=parseInt(b.textContent),suf=b.textContent.replace(/\d/g,"");b.textContent="0"+suf;
+   for(let n=1;n<=end;n++)at(6900+n*220,()=>b.textContent=n+suf)});
+ at(7200,()=>root.classList.add("done"));
+ const finish=()=>{timers.forEach(clearTimeout);all(".ch,.later").forEach(e=>e.classList.add("on"));
+   all(".stats b").forEach((b,i)=>b.textContent=["3+","2","2"][i]);root.classList.remove("playing","settle","rise","done");removers.forEach(f=>f())};
+ const removers=["wheel","touchstart","pointerdown","keydown"].map(ev=>{addEventListener(ev,finish,{once:true,passive:true});return()=>removeEventListener(ev,finish)});
+ at(8600,finish);
+})();
 </script>
 </body></html>
