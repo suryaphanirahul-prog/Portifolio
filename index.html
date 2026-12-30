@@ -389,23 +389,24 @@ $("#yr").textContent=new Date().getFullYear();
 
 
 /* spoken introduction */
-const CUES=[[0, 3.63, "Hello, I'm Venkata Surya Phani Rahul Haridasu."], [3.93, 10.07, "I'm a Java Full Stack Developer from Hyderabad, with over three and a half years of experience."], [10.37, 18.18, "I build reliable backend systems and clean web applications, using Java, Spring Boot, Angular and Vue."], [18.48, 20.27, "Welcome to my portfolio!"]],ENV="0364999820003652541145444643543341124453200000057741420244232254414400000000000019986226987993520005863562575200425543024113310155534421421000000000000359925310025676542355300133333322162034543100013100000000029719991155465665144145301454434244303221234110244443564551020133244100011000000000146455433477899422000000006604966632984200000005776336243224421245300000000000029990185455455521341218863433210000000000";
+const CUES=[[0, 3.43, "Hello, I'm Venkata Surya Phani Rahul Haridasu."], [3.73, 9.62, "I'm a Java Full Stack Developer from Hyderabad, with over three and a half years of experience."], [9.92, 17.05, "I build reliable backend systems and clean web applications, using Java, Spring Boot, Angular and Vue."], [17.35, 18.97, "Welcome to my portfolio!"]],ENV="03659897426744961157442334765432000007867533864034005634314321221000000000026778524697937500049852321963004629763055106521167667722432200000473992740002475886521564002465413230220355421100121000000001553059522694587672681594002666422262204444224401046786489234301200442321101100048437631369995385200330198784078500000246625444411331134311000000000069811973468840271118754442110000000000";
 const talk=$("#talk"),voice=$("#voice"),play=$("#play");
-const IDLE="Tap the button to hear my introduction.";
+const IDLE="Tap anywhere to hear my introduction.";let first=false,auto=0;
 function openTalk(){if(talk.open)return;talk.showModal();talk.scrollTop=0;setTimeout(()=>talk.classList.add("in"),60);speak()}
-function speak(){voice.currentTime=0;voice.play().catch(()=>{talk.classList.add("wave1");play.hidden=false;play.textContent="▶ Tap to hear me";$("#cap").textContent=IDLE})}
+function speak(){voice.currentTime=0;voice.play().catch(()=>{talk.classList.add("wave1");play.hidden=false;play.textContent="▶ Tap anywhere to hear me";$("#cap").textContent=IDLE})}
 function mouth(){const t=voice.currentTime,live=!voice.paused&&!voice.ended;
  $("#mouth").setAttribute("ry",live?2+(+ENV[Math.floor(t*20)]||0)*.9:2);
  if(live){let i=0;CUES.forEach((c,n)=>{if(t>=c[0])i=n});if($("#cap").textContent!==CUES[i][2])$("#cap").textContent=CUES[i][2];
   const g=["wave1","open","point","wave1"][i];["wave1","open","point"].forEach(c=>talk.classList.toggle(c,c===g));requestAnimationFrame(mouth)}}
-voice.onplay=()=>{play.hidden=true;mouth()};
-voice.onended=()=>{talk.classList.remove("wave1","open","point");$("#mouth").setAttribute("ry",2);play.hidden=false;play.textContent="↻ Play again";$("#skip").textContent="View my portfolio"};
-play.onclick=speak;
+voice.onplay=()=>{clearTimeout(auto);play.hidden=true;mouth()};
+voice.onended=()=>{talk.classList.remove("wave1","open","point");$("#mouth").setAttribute("ry",2);play.hidden=false;play.textContent="↻ Play again";$("#skip").textContent="View my portfolio";auto=setTimeout(()=>talk.close(),1800)};
+talk.onclick=e=>{if(!e.target.closest("#skip")&&(voice.paused||voice.ended)){clearTimeout(auto);speak()}};
 $("#skip").onclick=()=>talk.close();
-talk.onclose=()=>{voice.pause();talk.classList.remove("in","wave1","open","point")};
+talk.onclose=()=>{voice.pause();talk.classList.remove("in","wave1","open","point");if(first){first=false;startAnim()}};
 $("#hear").onclick=openTalk;
-/* opening sequence */
-(function(){
+if(scrollY<50&&(!location.hash||location.hash==="#home")){first=true;openTalk()}
+/* opening sequence, starts when the introduction closes */
+function startAnim(){
  const root=document.documentElement,big=$(".big");
  if(calm||scrollY>50||(location.hash&&location.hash!=="#home"))return;
  const timers=[],at=(ms,fn)=>timers.push(setTimeout(fn,ms));
@@ -429,7 +430,7 @@ $("#hear").onclick=openTalk;
  const finish=()=>{timers.forEach(clearTimeout);all(".ch,.later").forEach(e=>e.classList.add("on"));
    all(".stats b").forEach((b,i)=>b.textContent=["3.5+","2","2"][i]);root.classList.remove("playing","settle","rise","done");removers.forEach(f=>f())};
  const removers=["wheel","touchstart","pointerdown","keydown"].map(ev=>{addEventListener(ev,finish,{once:true,passive:true});return()=>removeEventListener(ev,finish)});
- at(8600,()=>{finish();setTimeout(openTalk,400)});
-})();
+ at(8600,finish);
+}
 </script>
 </body></html>
